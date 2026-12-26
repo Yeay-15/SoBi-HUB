@@ -1,0 +1,38 @@
+@props(['name'])
+@php
+    $paths = [
+        'folder' => 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z',
+        'file' => 'M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm7 0v5h5',
+        'image' => 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm0 11 5-5 4 4 3-3 5 5M9 9.5h.01',
+        'clip' => 'm21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7',
+        'leaf' => 'M5 19c0-8 5-14 15-14 0 10-6 15-14 15m-1 0c0-4 3-7 8-9',
+        'cap' => 'm2 9 10-5 10 5-10 5L2 9Zm4 2.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v6',
+        'wallet' => 'M4 7a2 2 0 0 1 2-2h11v3M4 7v10a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H4Zm12 5h4v4h-4a2 2 0 0 1 0-4Z',
+        'alert' => 'M12 4 2.5 20h19L12 4Zm0 6v5m0 3h.01',
+        'check-circle' => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-4-9 3 3 5-6',
+        'x-circle' => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-3-12 6 6m0-6-6 6',
+        'minus-circle' => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-4-9h8',
+        'lock' => 'M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Zm2 0V8a4 4 0 0 1 8 0v3',
+        'check' => 'm5 12 5 5 9-10',
+        'x' => 'M6 6l12 12M18 6 6 18',
+        'book' => 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Zm0 14a2 2 0 0 1 2-2h13',
+        'calendar' => 'M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm-1 5h16M8 3v4m8-4v4',
+        'trend' => 'M3 17l6-6 4 4 8-9M15 6h6v6',
+        'receipt' => 'M6 3h12v18l-3-2-3 2-3-2-3 2V3Zm3 5h6m-6 4h6',
+        'bank' => 'M3 10 12 4l9 6M5 10v8m4-8v8m6-8v8m4-8v8M3 20h18',
+        'gauge' => 'M4 18a9 9 0 1 1 16 0M12 13l4-4',
+        'download' => 'M12 4v11m-5-4 5 5 5-5M5 20h14',
+        'trash' => 'M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v6m4-6v6',
+        'refresh' => 'M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4',
+        'copy' => 'M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1Zm-3 8H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1',
+        'arrow-left' => 'M19 12H5m6-6-6 6 6 6',
+        'undo' => 'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',
+        'send' => 'M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z',
+        'user' => 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0',
+        'plus' => 'M12 5v14M5 12h14',
+        'sliders' => 'M4 7h10m4 0h2M4 17h2m4 0h10M16 4v6M8 14v6',
+        'arrow-right' => 'M5 12h14m-6-6 6 6-6 6',
+        'info' => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-10v5m0-8h.01',
+    ];
+@endphp
+<svg {{ $attributes->has('class') ? $attributes : $attributes->merge(['class' => 'h-4 w-4']) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $paths[$name] ?? $paths['info'] }}"/></svg>

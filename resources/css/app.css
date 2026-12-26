@@ -1,0 +1,343 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Warna utama bergaya portal Beasiswa Pertamina: biru primer + aksen hijau */
+    --color-brand-50: #eaf3fc;
+    --color-brand-100: #d5e7f8;
+    --color-brand-200: #b0d2f0;
+    --color-brand-300: #7fb5e3;
+    --color-brand-400: #4a93d2;
+    --color-brand-500: #1f78bd;
+    --color-brand-600: #0b66b0;
+    --color-brand-700: #0a548f;
+    --color-brand-800: #0c4373;
+    --color-brand-900: #0d3558;
+
+    /* Slate dibuat kebiruan (navy) agar judul & teks senada dengan portal */
+    --color-slate-50: #f4f9fd;
+    --color-slate-100: #e7f0f8;
+    --color-slate-200: #d4e2ee;
+    --color-slate-300: #b4c9db;
+    --color-slate-400: #7f9cb3;
+    --color-slate-500: #5a768d;
+    --color-slate-600: #43607a;
+    --color-slate-700: #2c4a63;
+    --color-slate-800: #163951;
+    --color-slate-900: #0c2a40;
+}
+
+/* ---------- Dasar ---------- */
+body {
+    background:
+        radial-gradient(1100px 500px at 85% -10%, rgba(80, 160, 220, .14), transparent 60%),
+        radial-gradient(900px 500px at -10% 110%, rgba(90, 180, 120, .10), transparent 60%),
+        #eef5fb;
+    background-attachment: fixed;
+    color: var(--color-slate-800);
+}
+
+/* ---------- Kartu ---------- */
+.bg-white.rounded-2xl {
+    box-shadow: 0 1px 2px rgba(12, 42, 64, .04), 0 8px 24px -12px rgba(12, 42, 64, .14);
+    --tw-ring-color: rgba(180, 201, 219, .55);
+    transition: box-shadow .2s ease, transform .2s ease;
+}
+a.bg-white.rounded-2xl:hover,
+a.rounded-2xl.bg-white:hover {
+    box-shadow: 0 2px 4px rgba(12, 42, 64, .05), 0 14px 32px -14px rgba(11, 102, 176, .28);
+}
+
+/* ---------- Judul halaman: tebal, rapat, dengan garis aksen ---------- */
+main h1 {
+    color: var(--color-slate-900);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+}
+main h1::after {
+    content: '';
+    display: block;
+    width: 3.5rem;
+    height: .3rem;
+    margin-top: .6rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0b66b0, #3fa34d);
+}
+main h2 { color: var(--color-slate-900); letter-spacing: -.015em; }
+
+/* ---------- Tombol primer 3D (seperti "Tanya panitia") ---------- */
+a.bg-brand-600, button.bg-brand-600,
+a.bg-brand-700, button.bg-brand-700 {
+    border-radius: .85rem;
+    box-shadow: 0 3px 0 #083f6d;
+    transition: transform .08s ease, box-shadow .08s ease, background-color .15s;
+}
+a.bg-brand-600:active, button.bg-brand-600:active,
+a.bg-brand-700:active, button.bg-brand-700:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #083f6d;
+}
+a.border-brand-600, button.border-brand-600 { border-radius: .85rem; border-width: 1.5px; }
+
+/* ---------- Isian formulir ---------- */
+input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea {
+    border-radius: .75rem;
+    border-color: var(--color-slate-200);
+    background-color: #fff;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-brand-500);
+    box-shadow: 0 0 0 3px rgba(31, 120, 189, .18);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    padding: 1.75rem 1.5rem 2rem;
+    background: linear-gradient(135deg, #ffffff 0%, #eef6fd 55%, #e8f4ec 100%);
+    box-shadow: 0 1px 2px rgba(12, 42, 64, .05), 0 18px 40px -20px rgba(12, 42, 64, .25);
+    border: 1px solid rgba(180, 201, 219, .5);
+}
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 5px;
+    background: linear-gradient(90deg, #0b66b0, #19a1d6 55%, #3fa34d);
+}
+.hero-leaf {
+    position: absolute;
+    right: -2.5rem;
+    top: -1rem;
+    width: 22rem;
+    max-width: 70%;
+    opacity: .9;
+    pointer-events: none;
+}
+.hero > *:not(.hero-leaf) { position: relative; }
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--color-slate-600);
+}
+.hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); }
+
+/* ---------- Sidebar ---------- */
+.nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    border-radius: .85rem;
+    padding: .6rem .75rem;
+    font-size: .92rem;
+    font-weight: 500;
+    color: var(--color-slate-700);
+    transition: background-color .15s, color .15s;
+}
+.nav-link:hover { background: var(--color-slate-100); }
+.nav-link svg { width: 1.3rem; height: 1.3rem; flex: none; color: var(--color-brand-600); }
+.nav-link[aria-current="page"] {
+    background: var(--color-brand-50);
+    color: var(--color-brand-800);
+    font-weight: 700;
+}
+.nav-link[aria-current="page"]::before {
+    content: '';
+    position: absolute;
+    left: -.65rem;
+    top: 20%;
+    bottom: 20%;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--color-brand-600);
+}
+.nav-label {
+    padding: .9rem .75rem .3rem;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--color-slate-400);
+}
+
+/* ---------- Isian: border & padding dasar (Tailwind v4 tidak memberi border bawaan) ---------- */
+@layer base {
+    input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):not([type=range]),
+    select, textarea {
+        border: 1px solid var(--color-slate-200);
+        padding: .55rem .8rem;
+        font-size: .875rem;
+        color: var(--color-slate-800);
+        min-width: 0;
+    }
+    select { width: 100%; cursor: pointer; }
+    input::placeholder, textarea::placeholder { color: var(--color-slate-400); }
+}
+
+/* ---------- Dropdown modern (Chromium/Brave/Edge; browser lain tetap native) ---------- */
+@supports (appearance: base-select) {
+    select,
+    ::picker(select) { appearance: base-select; }
+
+    select {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+        text-align: left;
+        transition: border-color .15s, box-shadow .15s, background-color .15s;
+    }
+    select:hover { border-color: var(--color-brand-300); }
+    select:open { border-color: var(--color-brand-500); box-shadow: 0 0 0 3px rgba(31, 120, 189, .18); }
+
+    select::picker-icon {
+        content: '';
+        width: .5rem;
+        height: .5rem;
+        flex: none;
+        margin-right: .15rem;
+        border-right: 2px solid var(--color-slate-500);
+        border-bottom: 2px solid var(--color-slate-500);
+        transform: translateY(-2px) rotate(45deg);
+        transition: transform .2s ease;
+    }
+    select:open::picker-icon { transform: translateY(2px) rotate(225deg); }
+
+    ::picker(select) {
+        margin-top: .35rem;
+        padding: .4rem;
+        max-height: 18rem;
+        border: 1px solid var(--color-slate-200);
+        border-radius: 1rem;
+        background: #fff;
+        box-shadow: 0 2px 6px rgba(12, 42, 64, .06), 0 20px 40px -12px rgba(12, 42, 64, .28);
+        opacity: 0;
+        transform: translateY(-6px);
+        transition: opacity .15s ease, transform .15s ease, display .15s allow-discrete, overlay .15s allow-discrete;
+    }
+    ::picker(select):popover-open { opacity: 1; transform: none; }
+    @starting-style {
+        ::picker(select):popover-open { opacity: 0; transform: translateY(-6px); }
+    }
+
+    select option {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        padding: .55rem .75rem;
+        border-radius: .7rem;
+        font-size: .875rem;
+        color: var(--color-slate-700);
+        cursor: pointer;
+        transition: background-color .1s;
+    }
+    select option:hover,
+    select option:focus-visible { background: var(--color-slate-100); outline: none; }
+    select option:checked { background: var(--color-brand-50); color: var(--color-brand-800); font-weight: 700; }
+    select option::checkmark { order: 1; margin-left: auto; color: var(--color-brand-600); }
+}
+
+/* Teks dropdown selalu satu baris; bila kepanjangan dipotong dengan "…" */
+select { white-space: nowrap; }
+@supports (appearance: base-select) {
+    select selectedcontent { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+/* ---------- Tombol sekunder (senada tombol primer 3D di dashboard) ---------- */
+.btn-outline, .btn-danger, .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    border-radius: .85rem;
+    padding: .55rem 1.1rem;
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: background-color .15s, color .15s, border-color .15s, transform .08s ease, box-shadow .08s ease;
+}
+.btn-outline svg, .btn-danger svg, .btn-ghost svg { width: 1rem; height: 1rem; flex: none; }
+.btn-outline:active, .btn-danger:active { transform: translateY(2px); }
+
+.btn-outline {
+    border: 1.5px solid var(--color-brand-600);
+    background: rgba(255, 255, 255, .7);
+    color: var(--color-brand-700);
+    box-shadow: 0 3px 0 rgba(11, 102, 176, .25);
+}
+.btn-outline:hover { background: var(--color-brand-50); }
+.btn-outline:active { box-shadow: 0 1px 0 rgba(11, 102, 176, .25); }
+
+.btn-danger {
+    border: 1.5px solid #e11d48;
+    background: rgba(255, 255, 255, .7);
+    color: #be123c;
+    box-shadow: 0 3px 0 rgba(225, 29, 72, .22);
+}
+.btn-danger:hover { background: #fff1f2; }
+.btn-danger:active { box-shadow: 0 1px 0 rgba(225, 29, 72, .22); }
+
+.btn-ghost {
+    border: 1.5px solid var(--color-slate-200);
+    background: #fff;
+    color: var(--color-slate-600);
+}
+.btn-ghost:hover { background: var(--color-slate-100); color: var(--color-slate-800); border-color: var(--color-slate-300); }
+
+.btn-sm { padding: .4rem .8rem; font-size: .78rem; border-radius: .7rem; }
+
+/* ---------- Baris envelope ---------- */
+.env-row {
+    border-radius: 1rem;
+    background: var(--color-slate-50);
+    border: 1px solid var(--color-slate-100);
+    transition: border-color .15s, background-color .15s, box-shadow .15s;
+}
+.env-row:hover { border-color: var(--color-brand-200); background: #fff; box-shadow: 0 6px 18px -12px rgba(11, 102, 176, .35); }
+.env-row.is-manual { background: var(--color-brand-50); border-color: var(--color-brand-200); }
+
+/* ---------- Toast & kilas baris setelah simpan (AJAX) ---------- */
+.toast {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 100;
+    max-width: 22rem;
+    padding: .75rem 1rem;
+    border-radius: .9rem;
+    font-size: .875rem;
+    font-weight: 600;
+    color: #fff;
+    box-shadow: 0 14px 32px -12px rgba(12, 42, 64, .45);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .2s ease, transform .2s ease;
+}
+.toast-in { opacity: 1; transform: none; }
+.toast-ok { background: var(--color-brand-700); border-left: 4px solid #3fa34d; }
+.toast-error { background: #be123c; }
+
+.env-row.flash { animation: envFlash 1.3s ease; }
+@keyframes envFlash {
+    0%   { box-shadow: 0 0 0 0 rgba(63, 163, 77, .55); border-color: #3fa34d; background: #ecf8ef; }
+    100% { box-shadow: 0 0 0 12px rgba(63, 163, 77, 0); }
+}
+
+/* Penanda kolom wajib diisi (kolom opsional tidak diberi tanda) */
+.req::after { content: " *"; color: #e11d48; font-weight: 700; }
